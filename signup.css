@@ -1,0 +1,121 @@
+*{
+    margin:0px;
+    padding:0px;
+
+
+}
+:root{
+    --base-color:white;
+    --text-color:#050311;
+    --accent-color:#7b6cce;
+}
+html{
+
+    font-family:Arial, Helvetica, sans-serif;
+    font-size: 12pt;
+    color: var(--text-color);
+    text-align: center;
+}
+body{
+    min-height: 100vh;
+    background-size: cover;
+    overflow:hidden;
+    overflow: hidden;
+    background-image: url(image.jpg);
+}
+.wrapper{
+    box-sizing: border-box;
+    background-color:var(--base-color);
+    height: 100vh;
+    width:max(50%,500px);
+    padding:10px;
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+
+}
+h1{
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+form{
+    width: min(400px,100%);
+    margin-top: 20px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap:10px
+}
+form > div{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+}
+form label{
+    flex-shrink: 0;
+    height: 50px;
+    width: 50px;
+    background-color: rgb(174, 101, 234);
+    fill: var(--base-color);
+    color:var(--base-color);
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+
+}
+form input{
+    height: 50px;
+    flex-grow: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 1em;
+    font: inherit;
+    border-radius: 0 10px 10px 0;
+    border: 2px solid var(rgb(115, 69, 115));
+    border-left: none;
+    background-color: rgb(250, 223, 243);
+    transition: 150ms ease;
+}
+form input:hover{
+    border-color: var(--accent-color);
+
+}
+form input:focus{
+    outline: none;
+    
+}
+form button{
+    color: #7b6cce;
+    font: inherit;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 10px;
+    border: none;
+    border-radius: 1000px;
+    padding:.85em 4em;
+    cursor: pointer;
+    transition: 150ms ease;
+    background-color: rgb(227, 209, 241);
+
+
+}
+form button:hover{
+    background-color:var(--text-color);
+}
+form button:focus{
+    outline: none;
+}
+#error-message{
+    color: red;
+   
+
+
+}

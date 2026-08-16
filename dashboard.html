@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Interview Platform - Dashboard</title>
+
+    <meta name="theme-color" content="#1E88E5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon" role="img" aria-label="microphone">🎤</div>
+            <div>
+                <h2>AI Interview</h2>
+                <span>PLATFORM</span>
+            </div>
+        </div>
+
+        <nav class="menu" aria-label="Primary screens">
+
+            <a href="#" class="menu-item active" data-tab="dashboard">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+           <a href="mock-test.html" class="menu-item" data-tab="mock-tests">
+               📝
+               <span>Mock Tests</span>
+            </a>
+
+            <a href="#" class="menu-item" data-tab="notes">
+                📚
+                <span>Notes</span>
+            </a>
+
+            <a href="#" class="menu-item" data-tab="ai-interview">
+                🎤
+                <span>AI Interview</span>
+            </a>
+
+            <a href="#" class="menu-item" data-tab="report">
+                📊
+                <span>Report</span>
+            </a>
+
+        </nav>
+
+        <!-- PREMIUM CARD -->
+        <div class="premium-card">
+
+            <div class="crown">👑</div>
+
+            <h3>Go Premium</h3>
+
+            <p>
+                Unlock advanced analytics,
+                custom questions and
+                detailed feedback.
+            </p>
+
+            <button>Upgrade Now</button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="welcome">
+
+                <span>WELCOME BACK</span>
+
+                <h1>Ready for today's prep?</h1>
+
+                <p>Keep practicing, keep improving!</p>
+
+            </div>
+
+            <div class="header-right">
+
+                <span class="notification" role="button" aria-label="notifications">🔔</span>
+
+                <div class="profile-wrap">
+                    <div class="profile" aria-label="user profile" role="button" tabindex="0">
+                    <div class="profile-img" aria-hidden="true">K</div>
+                    <span title="Kashish Shaikh">Kashish Shaikh</span>
+                    <span aria-hidden="true">⌄</span>
+                    </div>
+
+                    <div class="profile-menu" aria-label="Profile options">
+                        <button type="button" class="profile-menu-item" data-profile-action="update">
+                            ✏️ Update Profile
+                        </button>
+                        <button type="button" class="profile-menu-item" data-profile-action="change">
+                            🔁 Change Account
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="view-tabs" role="tablist" aria-label="Dashboard screens">
+            <button class="view-tab active" data-tab="dashboard" type="button">Dashboard</button>
+            <button class="view-tab" data-tab="mock-tests" type="button">Mock Tests</button>
+            <button class="view-tab" data-tab="notes" type="button">Notes</button>
+            <button class="view-tab" data-tab="ai-interview" type="button">AI Interview</button>
+            <button class="view-tab" data-tab="report" type="button">Report</button>
+        </div>
+
+        <div class="screen-stack">
+
+            <section class="screen-panel active" data-panel="dashboard">
+
+                <div class="dashboard-hero card">
+                    <div>
+                        <p class="eyebrow">FAST TRACK PREP</p>
+                        <h2>Ready to jump into a focused practice flow?</h2>
+                        <p>Use the tabs above to move between quick practice, reading, live AI interview, and performance report.</p>
+                    </div>
+
+                    <button class="start-btn" id="startInterview" aria-label="Start AI interview">🎤 Start AI Interview</button>
+                </div>
+
+                <section class="stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div>
+                            <p>Tests Taken</p>
+                            <h2 id="statTestsTaken">0</h2>
+                            <span id="statTestsDelta">0 this week</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div>
+                            <p>Average Score</p>
+                            <h2 id="statAverageScore">0%</h2>
+                            <span id="statAverageDelta">0% vs last week</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div>
+                            <p>Current Streak</p>
+                            <h2 id="statCurrentStreak">0 days</h2>
+                            <span id="statStreakCaption">Keep it up!</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🕘</div>
+                        <div>
+                            <p>Total Practice Time</p>
+                            <h2 id="statPracticeTime">0m</h2>
+                            <span id="statPracticeCaption">This month</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-grid">
+                    <div class="card quick-actions">
+                        <div class="card-header">
+                            <h2>Quick-start actions</h2>
+                            <span class="card-note">3 shortcuts</span>
+                        </div>
+
+                        <div class="action-list">
+                            <button class="action-card" type="button" data-tab="mock-tests">
+                                <span class="action-icon">📝</span>
+                                <div>
+                                    <b>Take a mock test</b>
+                                    <small>Topic-wise questions with difficulty tags</small>
+                                </div>
+                            </button>
+
+                            <button class="action-card" type="button" data-tab="notes">
+                                <span class="action-icon">📚</span>
+                                <div>
+                                    <b>Revise notes</b>
+                                    <small>Jump into clean reading mode with code examples</small>
+                                </div>
+                            </button>
+
+                            <button class="action-card" type="button" data-tab="report">
+                                <span class="action-icon">📊</span>
+                                <div>
+                                    <b>Review report</b>
+                                    <small>See strengths, gaps, and AI next steps</small>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card recent-activity">
+                        <div class="card-header">
+                            <h2>Recent activity</h2>
+                            <a href="#" data-tab="ai-interview">Open live session</a>
+                        </div>
+
+                        <div class="activity-list" id="recentActivityList">
+                            <div class="session">
+                                <span>🎤</span>
+                                <div>
+                                    <b>AI interview practice</b>
+                                    <small>Voice mode • Behavioral round</small>
+                                </div>
+                                <strong>82%</strong>
+                                <span>18 min</span>
+                                <span>Today</span>
+                            </div>
+
+                            <div class="session">
+                                <span>📝</span>
+                                <div>
+                                    <b>SQL mock test</b>
+                                    <small>Intermediate • 12 questions</small>
+                                </div>
+                                <strong>74%</strong>
+                                <span>25 min</span>
+                                <span>Yesterday</span>
+                            </div>
+
+                            <div class="session">
+                                <span>📚</span>
+                                <div>
+                                    <b>System design notes</b>
+                                    <small>Read-through • scaling patterns</small>
+                                </div>
+                                <strong>100%</strong>
+                                <span>14 min</span>
+                                <span>Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="card performance">
+                    <div class="card-header">
+                        <h2>Performance overview</h2>
+                        <select aria-label="Performance range">
+                            <option>This Month</option>
+                            <option>This Week</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+
+                    <div class="chart">
+                        <svg id="performanceChart" viewBox="0 0 500 160" role="img" aria-label="Performance overview chart"></svg>
+
+                        <div class="chart-labels">
+                            <span>Jul 1</span>
+                            <span>Jul 7</span>
+                            <span>Jul 14</span>
+                            <span>Jul 21</span>
+                            <span>Jul 28</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+           
+            <section class="screen-panel" data-panel="notes">
+                <div class="screen-title">
+                    <div>
+                        <p class="eyebrow">NOTES</p>
+                        <h2>Topic navigation on the left, focused reading view on the right</h2>
+                    </div>
+                    <span class="status-pill light">Lecture-free study mode</span>
+                </div>
+
+                <div class="notes-layout">
+                    <aside class="card notes-sidebar">
+                        <div class="card-header">
+                            <h2>Topics</h2>
+                            <span class="card-note">Quick jump</span>
+                        </div>
+
+                        <button class="topic-link active" type="button">Arrays & Strings</button>
+                        <button class="topic-link" type="button">OOP Basics</button>
+                        <button class="topic-link" type="button">SQL Joins</button>
+                        <button class="topic-link" type="button">System Design</button>
+                        <button class="topic-link" type="button">Behavioral stories</button>
+                    </aside>
+
+                    <article class="card notes-reader">
+                        <p class="eyebrow">ARRAYS & STRINGS</p>
+                        <h2>Two-pointer pattern for clean, linear-time solutions</h2>
+                        <p class="note-lead">Use two pointers when you want to scan from both ends, compare, or compact data without extra memory.</p>
+
+                        <div class="note-bullets">
+                            <div><b>Use cases</b><span>Palindrome checks, pair matching, in-place filtering.</span></div>
+                            <div><b>Benefit</b><span>Reduces nested loops and keeps the solution readable.</span></div>
+                        </div>
+
+                        <pre class="code-snippet"><code>function compressDuplicates(items) {
+  let write = 0;
+
+  for (let read = 0; read &lt; items.length; read++) {
+    if (read === 0 || items[read] !== items[read - 1]) {
+      items[write++] = items[read];
+    }
+  }
+
+  return items.slice(0, write);
+}</code></pre>
+
+                        <div class="note-callout">
+                            <strong>Interview angle:</strong>
+                            <span>Explain why the algorithm is $O(n)$ and how pointer movement avoids repeated scans.</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="screen-panel" data-panel="ai-interview">
+                <div class="screen-title">
+                    <div>
+                        <p class="eyebrow">AI INTERVIEW</p>
+                        <h2>Live voice session with waveform, question card, and timer</h2>
+                    </div>
+                    <span class="status-pill live">● Connected</span>
+                </div>
+
+                <div class="interview-layout">
+                    <div class="card interview-stage">
+                        <div class="stage-top">
+                            <div>
+                                <span class="card-note">Session timer</span>
+                                <strong id="liveTimer">12:48</strong>
+                            </div>
+                            <div class="voice-chip">Voice input active</div>
+                        </div>
+
+                        <div class="waveform" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+
+                        <div class="question-card">
+                            <span class="eyebrow">QUESTION 3</span>
+                            <h3>How would you handle a disagreement with a teammate during a sprint?</h3>
+                            <p>Respond in a structured way: context, action, result, and what you learned.</p>
+                        </div>
+
+                        <div class="voice-controls">
+                            <button class="primary-btn" type="button">Mute</button>
+                            <button class="secondary-btn" type="button">Repeat question</button>
+                            <button class="secondary-btn danger" type="button">End session</button>
+                        </div>
+                    </div>
+
+                    <div class="card interview-insights">
+                        <div class="card-header">
+                            <h2>Live feedback cues</h2>
+                            <span class="card-note">AI guidance</span>
+                        </div>
+
+                        <div class="feedback-item">
+                            <b>Clarity</b>
+                            <div class="mini-meter"><span style="width: 84%"></span></div>
+                        </div>
+
+                        <div class="feedback-item">
+                            <b>Confidence</b>
+                            <div class="mini-meter"><span style="width: 72%"></span></div>
+                        </div>
+
+                        <div class="feedback-item">
+                            <b>Examples used</b>
+                            <div class="mini-meter"><span style="width: 61%"></span></div>
+                        </div>
+
+                        <div class="prompt-box">
+                            <p class="card-note">Suggested follow-up</p>
+                            <strong>Ask for one recent example where you resolved a conflict through collaboration.</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="screen-panel" data-panel="report">
+                <div class="screen-title">
+                    <div>
+                        <p class="eyebrow">REPORT</p>
+                        <h2>Overall score, strengths, weaknesses, and next steps</h2>
+                    </div>
+                    <span class="status-pill">AI summary ready</span>
+                </div>
+
+                <div class="report-grid">
+                    <div class="card overall-score">
+                        <p class="card-note">Overall score</p>
+                        <div class="score-ring">
+                            <strong>82%</strong>
+                            <span>Strong performance</span>
+                        </div>
+                        <p class="score-caption">Based on tests and live interview response quality.</p>
+                    </div>
+
+                    <div class="card strength-weakness">
+                        <div>
+                            <h2>Strengths</h2>
+                            <ul>
+                                <li>Problem solving under pressure</li>
+                                <li>Structured communication</li>
+                                <li>Solid backend fundamentals</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h2>Weaknesses</h2>
+                            <ul>
+                                <li>Need richer project examples</li>
+                                <li>Behavioral depth can improve</li>
+                                <li>SQL query speed needs practice</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card compare-card">
+                        <div class="card-header">
+                            <h2>Test vs interview comparison</h2>
+                            <span class="card-note">Same skill split</span>
+                        </div>
+
+                        <div class="compare-row">
+                            <span>Mock tests</span>
+                            <div class="compare-bar"><span style="width: 86%"></span></div>
+                            <strong>86</strong>
+                        </div>
+
+                        <div class="compare-row">
+                            <span>AI interview</span>
+                            <div class="compare-bar interview"><span style="width: 78%"></span></div>
+                            <strong>78</strong>
+                        </div>
+
+                        <div class="compare-row">
+                            <span>Confidence gap</span>
+                            <div class="compare-bar gap"><span style="width: 12%"></span></div>
+                            <strong>12</strong>
+                        </div>
+                    </div>
+
+                    <div class="card next-steps">
+                        <div class="card-header">
+                            <h2>AI-suggested next steps</h2>
+                            <span class="card-note">Personalized plan</span>
+                        </div>
+
+                        <div class="step-list">
+                            <div class="step-item"><span>1</span><p>Complete one hard SQL test every alternate day.</p></div>
+                            <div class="step-item"><span>2</span><p>Record two behavioral answers using the live interview tab.</p></div>
+                            <div class="step-item"><span>3</span><p>Revisit notes for system design and turn them into 3 bullet summaries.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="profile-modal" aria-hidden="true">
+            <div class="profile-modal-backdrop" data-profile-close></div>
+            <div class="profile-modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+                <div class="card-header">
+                    <div>
+                        <p class="eyebrow" id="profileModalLabel">ACCOUNT</p>
+                        <h2 id="profileModalTitle">Profile & Account Settings</h2>
+                    </div>
+                    <button class="icon-close" type="button" data-profile-close aria-label="Close profile settings">✕</button>
+                </div>
+
+                <div class="profile-modal-grid">
+                    <section class="card profile-section">
+                        <div class="card-header">
+                            <h2>Update profile</h2>
+                            <span class="card-note">Edit details</span>
+                        </div>
+
+                        <form class="profile-form">
+                            <label>
+                                <span>Full name</span>
+                                <input type="text" value="Kashish Shaikh">
+                            </label>
+
+                            <label>
+                                <span>Email address</span>
+                                <input type="email" value="kashish@example.com">
+                            </label>
+
+                            <label>
+                                <span>Target role</span>
+                                <input type="text" value="Frontend Developer">
+                            </label>
+
+                            <div class="form-actions">
+                                <button type="button" class="secondary-btn" data-profile-close>Cancel</button>
+                                <button type="submit" class="primary-btn">Save changes</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="card account-section">
+                        <div class="card-header">
+                            <h2>Change account</h2>
+                            <span class="card-note">Switch user</span>
+                        </div>
+
+                        <div class="account-list">
+                            <button class="account-item active" type="button">
+                                <span class="profile-img">K</span>
+                                <div>
+                                    <b>Kashish Shaikh</b>
+                                    <small>Current account</small>
+                                </div>
+                            </button>
+
+                            <button class="account-item" type="button">
+                                <span class="profile-img">A</span>
+                                <div>
+                                    <b>Ananya Sharma</b>
+                                    <small>Work account</small>
+                                </div>
+                            </button>
+
+                            <button class="account-item" type="button">
+                                <span class="profile-img">R</span>
+                                <div>
+                                    <b>Rahul Verma</b>
+                                    <small>Interview practice</small>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-btn" data-profile-close>Close</button>
+                            <button type="button" class="primary-btn">Switch account</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

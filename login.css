@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1E88E5;
+    --primary-dark: #1565C0;
+    --accent: #0288D1;
+    --bg: #f4fbff;
+    --card-border: #e1f4ff;
+    --soft: #eaf6ff;
+    --text: #0f2b36;
+    --muted: #607D8B;
+}
+
+html {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 12pt;
+    color: var(--text);
+    text-align: center;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: url(image.jpg);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.wrapper {
+    background: #ffffff;
+    width: max(50%, 500px);
+    min-height: 100vh;
+    padding: 20px;
+    border-radius: 0 20px 20px 0;
+    border-right: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+}
+
+form {
+    width: min(400px, 100%);
+    margin-top: 20px;
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+form > div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+form label {
+    flex-shrink: 0;
+    height: 50px;
+    width: 50px;
+    background: var(--primary);
+    fill: #ffffff;
+    color: #ffffff;
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+form input {
+    height: 50px;
+    flex-grow: 1;
+    min-width: 0;
+    padding: 1em;
+    font: inherit;
+    border-radius: 0 10px 10px 0;
+    border: 2px solid var(--card-border);
+    border-left: none;
+    background: var(--soft);
+    color: var(--text);
+    transition: 150ms ease;
+}
+
+form input:hover,
+form input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+form button {
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 10px;
+    border: none;
+    border-radius: 1000px;
+    padding: .85em 4em;
+    cursor: pointer;
+    transition: 150ms ease;
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+}
+
+form button:hover {
+    background: var(--accent);
+}
+
+form button:focus {
+    outline: none;
+}
+
+#error-message {
+    color: #c62828;
+}

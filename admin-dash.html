@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Admin Dashboard</title>
+	<link rel="stylesheet" href="admin-dash.css">
+</head>
+<body>
+	<div class="admin-layout">
+		<aside class="sidebar">
+			<h2>Admin Panel</h2>
+			<nav class="sidebar-nav" id="sidebarNav">
+				<button class="nav-btn active" data-section="overview">Overview</button>
+				<button class="nav-btn" data-section="users">User Management</button>
+				<button class="nav-btn" data-section="questions">Question Bank</button>
+				<button class="nav-btn" data-section="notes">Notes Management</button>
+				<button class="nav-btn" data-section="interviews">AI Config & Logs</button>
+				<button class="nav-btn" data-section="reports">Reports & Feedback</button>
+				<button class="nav-btn" data-section="settings">Settings</button>
+			</nav>
+		</aside>
+
+		<main class="main">
+			<header class="page-header">
+				<h1>Platform Administration</h1>
+				<p>Manage users, content, interview quality, and platform settings.</p>
+			</header>
+
+			<section id="overview" class="section active">
+				<h3>Overview / Analytics</h3>
+				<div class="cards-grid" id="statsCards"></div>
+
+				<div class="panel-grid two-col">
+					<article class="panel">
+						<div class="panel-head">
+							<h4>Signup Trend</h4>
+						</div>
+						<canvas id="signupTrendChart" width="720" height="260"></canvas>
+					</article>
+
+					<article class="panel">
+						<div class="panel-head">
+							<h4>Most Attempted Topics</h4>
+						</div>
+						<div id="topicsBars" class="bars-wrap"></div>
+					</article>
+				</div>
+
+				<article class="panel">
+					<div class="panel-head">
+						<h4>Average Score Platform-wide</h4>
+					</div>
+					<p class="big-metric" id="avgScoreMetric"></p>
+				</article>
+			</section>
+
+			<section id="users" class="section">
+				<h3>User Management</h3>
+				<div class="panel">
+					<div class="controls-row">
+						<input id="userSearch" type="text" placeholder="Search by name or email">
+						<select id="userStatusFilter">
+							<option value="all">All Status</option>
+							<option value="active">Active</option>
+							<option value="blocked">Blocked</option>
+							<option value="inactive">Inactive</option>
+						</select>
+					</div>
+
+					<div class="table-wrap">
+						<table>
+							<thead>
+								<tr>
+									<th>Name</th>
+									<th>Email</th>
+									<th>Signup Date</th>
+									<th>Status</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody id="usersTableBody"></tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="panel" id="userHistoryPanel">
+					<div class="panel-head">
+						<h4>User Test/Interview History</h4>
+					</div>
+					<p id="selectedUserLabel" class="muted">Select a user to view individual history.</p>
+					<div class="split-list">
+						<div>
+							<h5>Mock Tests</h5>
+							<ul id="userTestsHistory"></ul>
+						</div>
+						<div>
+							<h5>Interviews</h5>
+							<ul id="userInterviewsHistory"></ul>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="questions" class="section">
+				<h3>Mock Test Series</h3>
+				
+				<article class="panel">
+					<div class="panel-head">
+						<h4>Add / Edit Mock Test</h4>
+					</div>
+					<form id="mockTestForm" class="stack-form">
+						<input type="hidden" id="mockTestId">
+						<input type="text" id="testTopic" placeholder="Test Topic (e.g., Java Programming)" required>
+						<textarea id="testDescription" placeholder="Description" rows="2" required></textarea>
+						<input type="number" id="testQuestions" min="1" placeholder="Number of Questions" required>
+						<select id="testDifficulty" required>
+							<option value="">Select difficulty</option>
+							<option value="Easy">Easy</option>
+							<option value="Medium">Medium</option>
+							<option value="Hard">Hard</option>
+						</select>
+						<input type="number" id="testDuration" min="1" placeholder="Duration (minutes)" required>
+						<input type="text" id="testIcon" placeholder="Icon/Emoji (e.g., ☕)" required>
+						<div class="actions-row">
+							<button type="submit" class="primary">Save Mock Test</button>
+							<button type="button" id="mockTestReset">Clear</button>
+						</div>
+					</form>
+				</article>
+
+				<div class="section-heading">
+					<div>
+						<h2>Available Mock Tests</h2>
+						<p>Manage your mock test series</p>
+					</div>
+				</div>
+
+				<div class="test-grid" id="mockTestsGrid"></div>
+			</section>
+
+			<section id="notes" class="section">
+				<h3>Notes Management</h3>
+				<div class="panel-grid two-col">
+					<article class="panel">
+						<div class="panel-head">
+							<h4>Add / Edit Note</h4>
+						</div>
+						<form id="noteForm" class="stack-form">
+							<input type="hidden" id="noteId">
+							<input type="text" id="noteTopic" placeholder="Topic" required>
+							<input type="text" id="noteTitle" placeholder="Title" required>
+
+							<div class="editor-toolbar">
+								<button type="button" data-cmd="bold">Bold</button>
+								<button type="button" data-cmd="italic">Italic</button>
+								<button type="button" data-cmd="insertUnorderedList">List</button>
+							</div>
+							<div id="noteContent" class="editor" contenteditable="true"></div>
+
+							<div class="actions-row">
+								<button type="button" class="primary" id="saveDraftBtn">Save Draft</button>
+								<button type="button" class="primary" id="publishNoteBtn">Publish</button>
+								<button type="button" id="noteReset">Clear</button>
+							</div>
+						</form>
+					</article>
+
+					<article class="panel">
+						<div class="panel-head">
+							<h4>Notes List</h4>
+						</div>
+						<div class="table-wrap">
+							<table>
+								<thead>
+									<tr>
+										<th>Topic</th>
+										<th>Title</th>
+										<th>Status</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody id="notesTableBody"></tbody>
+							</table>
+						</div>
+					</article>
+				</div>
+			</section>
+
+			<section id="interviews" class="section">
+				<h3>AI Interview Config & Logs</h3>
+				<div class="panel-grid two-col">
+					<article class="panel">
+						<div class="panel-head">
+							<h4>Interview Roles / Types</h4>
+						</div>
+						<div class="controls-row">
+							<input id="newRoleInput" type="text" placeholder="Add role (e.g., Backend, PM, HR)">
+							<button id="addRoleBtn" class="primary">Add Role</button>
+						</div>
+						<div id="rolesWrap" class="chip-wrap"></div>
+					</article>
+
+					<article class="panel">
+						<div class="panel-head">
+							<h4>AI System Prompt</h4>
+						</div>
+						<textarea id="systemPrompt" rows="8"></textarea>
+						<button id="savePromptBtn" class="primary">Save Prompt</button>
+					</article>
+				</div>
+
+				<article class="panel">
+					<div class="panel-head">
+						<h4>Interview Transcripts / Logs</h4>
+					</div>
+					<div class="table-wrap">
+						<table>
+							<thead>
+								<tr>
+									<th>User</th>
+									<th>Role</th>
+									<th>Date</th>
+									<th>Score</th>
+									<th>Transcript</th>
+								</tr>
+							</thead>
+							<tbody id="logsTableBody"></tbody>
+						</table>
+					</div>
+				</article>
+			</section>
+
+			<section id="reports" class="section">
+				<h3>Reports & Feedback Review</h3>
+				<article class="panel">
+					<div class="panel-head">
+						<h4>Flagged / Low-score Sessions</h4>
+					</div>
+					<div class="table-wrap">
+						<table>
+							<thead>
+								<tr>
+									<th>User</th>
+									<th>Session Type</th>
+									<th>Score</th>
+									<th>Flag Reason</th>
+								</tr>
+							</thead>
+							<tbody id="flaggedTableBody"></tbody>
+						</table>
+					</div>
+				</article>
+
+				<article class="panel">
+					<div class="panel-head">
+						<h4>Platform-wide Performance Report</h4>
+					</div>
+					<p class="muted">Export summary report as CSV.</p>
+					<button id="exportReportBtn" class="primary">Export Report</button>
+				</article>
+			</section>
+
+			<section id="settings" class="section">
+				<h3>Settings</h3>
+				<div class="panel-grid two-col">
+					<article class="panel">
+						<div class="panel-head">
+							<h4>API Keys Configuration</h4>
+						</div>
+						<form id="apiForm" class="stack-form">
+							<input type="text" id="llmKey" placeholder="LLM API Key">
+							<input type="text" id="sttKey" placeholder="STT API Key">
+							<input type="text" id="ttsKey" placeholder="TTS API Key">
+							<button type="submit" class="primary">Save API Keys</button>
+						</form>
+					</article>
+
+					<article class="panel">
+						<div class="panel-head">
+							<h4>Profile / Account</h4>
+						</div>
+						<form id="profileForm" class="stack-form">
+							<input type="text" id="adminName" placeholder="Admin Name">
+							<input type="email" id="adminEmail" placeholder="Admin Email">
+							<button type="submit" class="primary">Save Profile</button>
+						</form>
+					</article>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script src="admin-dash.js"></script>
+</body>
+</html>

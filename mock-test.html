@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Tests - AI Interview Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="mock-test.css">
+    <script src="mock-test.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🎤</div>
+            <div>
+                <h2>AI Interview</h2>
+                <span>PLATFORM</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-item">
+                🏠
+                <span>Dashboard</span>
+            </a>
+
+            <a href="mock-test.html" class="nav-item active">
+                📝
+                <span>Mock Tests</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                📚
+                <span>Notes</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                🎤
+                <span>AI Interview</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                📊
+                <span>Report</span>
+            </a>
+
+        </nav>
+
+        <!-- sidebar profile removed to keep header profile consistent with dashboard -->
+
+        <div class="premium">
+            <div class="crown">👑</div>
+            <h3>Go Premium</h3>
+            <p>
+                Unlock advanced analytics,
+                custom questions and detailed feedback.
+            </p>
+
+            <button>Upgrade Now</button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="welcome">MOCK TESTS</p>
+                <h1>Practice & Improve</h1>
+                <p class="subtitle">
+                    Test your knowledge and prepare for your next interview.
+                </p>
+            </div>
+
+            <div class="profile-wrap">
+                <span class="notification">🔔</span>
+
+                <div class="profile" role="button" tabindex="0">
+                    <div class="profile-circle" id="profileCircle">K</div>
+                    <span id="userName">Kashish Shaikh</span>
+                    <span aria-hidden="true">⌄</span>
+                </div>
+
+                <div class="profile-menu" aria-label="Profile options">
+                    <button type="button" class="profile-menu-item" data-action="update">✏️ Update Profile</button>
+                    <button type="button" class="profile-menu-item" data-action="change">🔁 Change Account</button>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- TEST SELECTION -->
+
+        <section id="testSelection">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Choose a Test</h2>
+                    <p>Select a topic and start practicing.</p>
+                </div>
+
+                <span class="live-tag">
+                    ● Live scoring enabled
+                </span>
+
+            </div>
+
+
+            <div class="test-grid">
+
+                <!-- JAVA -->
+
+                <div class="test-card">
+
+                    <div class="test-icon java">
+                        ☕
+                    </div>
+
+                    <div class="test-content">
+
+                        <h3>Java Programming</h3>
+
+                        <p>
+                            Core Java, OOP, Collections,
+                            Exception Handling and more.
+                        </p>
+
+                        <div class="test-info">
+                            <span>10 Questions</span>
+                            <span>⏱ 10 min</span>
+                        </div>
+
+                        <div class="difficulty easy">
+                            Easy
+                        </div>
+
+                        <button
+                            class="start-btn"
+                            data-topic="Java Programming">
+                            Start Test →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SPRING BOOT -->
+
+                <div class="test-card">
+
+                    <div class="test-icon spring">
+                        🌱
+                    </div>
+
+                    <div class="test-content">
+
+                        <h3>Spring Boot</h3>
+
+                        <p>
+                            Spring Core, REST API,
+                            JPA, Hibernate and MVC.
+                        </p>
+
+                        <div class="test-info">
+                            <span>10 Questions</span>
+                            <span>⏱ 10 min</span>
+                        </div>
+
+                        <div class="difficulty medium">
+                            Medium
+                        </div>
+
+                        <button
+                            class="start-btn"
+                            data-topic="Spring Boot">
+                            Start Test →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SQL -->
+
+                <div class="test-card">
+
+                    <div class="test-icon sql">
+                        🗄️
+                    </div>
+
+                    <div class="test-content">
+
+                        <h3>SQL & Database</h3>
+
+                        <p>
+                            SQL queries, joins,
+                            normalization and database concepts.
+                        </p>
+
+                        <div class="test-info">
+                            <span>10 Questions</span>
+                            <span>⏱ 10 min</span>
+                        </div>
+
+                        <div class="difficulty medium">
+                            Medium
+                        </div>
+
+                        <button
+                            class="start-btn"
+                            data-topic="SQL & Database">
+                            Start Test →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WEB -->
+
+                <div class="test-card">
+
+                    <div class="test-icon web">
+                        🌐
+                    </div>
+
+                    <div class="test-content">
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            HTML, CSS, JavaScript,
+                            DOM and frontend concepts.
+                        </p>
+
+                        <div class="test-info">
+                            <span>10 Questions</span>
+                            <span>⏱ 10 min</span>
+                        </div>
+
+                        <div class="difficulty easy">
+                            Easy
+                        </div>
+
+                        <button
+                            class="start-btn"
+                            data-topic="Web Development">
+                            Start Test →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OOP -->
+
+                <div class="test-card">
+
+                    <div class="test-icon oop">
+                        🧩
+                    </div>
+
+                    <div class="test-content">
+
+                        <h3>OOP Concepts</h3>
+
+                        <p>
+                            Encapsulation, inheritance,
+                            polymorphism and abstraction.
+                        </p>
+
+                        <div class="test-info">
+                            <span>10 Questions</span>
+                            <span>⏱ 10 min</span>
+                        </div>
+
+                        <div class="difficulty easy">
+                            Easy
+                        </div>
+
+                        <button
+                            class="start-btn"
+                            data-topic="OOP Concepts">
+                            Start Test →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DSA -->
+
+                <div class="test-card">
+
+                    <div class="test-icon dsa">
+                        🧠
+                    </div>
+
+                    <div class="test-content">
+
+                        <h3>DSA</h3>
+
+                        <p>
+                            Arrays, strings, linked lists,
+                            stacks and algorithms.
+                        </p>
+
+                        <div class="test-info">
+                            <span>10 Questions</span>
+                            <span>⏱ 10 min</span>
+                        </div>
+
+                        <div class="difficulty hard">
+                            Hard
+                        </div>
+
+                        <button
+                            class="start-btn"
+                            data-topic="DSA">
+                            Start Test →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUESTION SECTION -->
+
+        <section id="questionSection" class="question-section hidden">
+
+            <div class="question-header">
+
+                <div>
+                    <p class="welcome" id="testTopic">
+                        JAVA PROGRAMMING
+                    </p>
+
+                    <h2 id="questionTitle">
+                        Question 1 of 10
+                    </h2>
+                </div>
+
+                <div class="timer">
+                    ⏱ <span id="timer">10:00</span>
+                </div>
+
+            </div>
+
+
+            <div class="progress-container">
+
+                <div class="progress-bar">
+                    <div id="progressBar"></div>
+                </div>
+
+            </div>
+
+
+            <div class="question-card">
+
+                <span class="question-number">
+                    Question <span id="questionNumber">1</span> of 10
+                </span>
+
+                <h2 id="questionText">
+                    Loading question...
+                </h2>
+
+
+                <div id="optionsContainer">
+
+                </div>
+
+
+                <div class="question-actions">
+
+                    <button
+                        id="previousBtn"
+                        class="secondary-btn">
+                        ← Previous
+                    </button>
+
+                    <button
+                        id="nextBtn"
+                        class="next-btn">
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT -->
+
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    🏆
+                </div>
+
+                <p class="welcome">
+                    TEST COMPLETED
+                </p>
+
+                <h1>Great Job!</h1>
+
+                <p>Your test has been completed successfully.</p>
+
+
+                <div class="score-circle">
+
+                    <strong id="finalScore">
+                        0%
+                    </strong>
+
+                    <span>Your Score</span>
+
+                </div>
+
+
+                <div class="result-stats">
+
+                    <div>
+                        <strong id="correctAnswers">0</strong>
+                        <span>Correct</span>
+                    </div>
+
+                    <div>
+                        <strong id="wrongAnswers">0</strong>
+                        <span>Wrong</span>
+                    </div>
+
+                    <div>
+                        <strong>10</strong>
+                        <span>Total</span>
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="retryBtn"
+                    class="next-btn">
+                    Try Again
+                </button>
+
+                <button
+                    id="dashboardBtn"
+                    class="secondary-btn">
+                    Back to Dashboard
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
